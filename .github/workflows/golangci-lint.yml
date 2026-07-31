@@ -16,13 +16,20 @@ jobs:
     steps:
       - uses: actions/setup-go@v5
         with:
-          go-version: 1.23.6
+          go-version: 1.26.2
       - uses: actions/checkout@v4
       - name: golangci-lint
+        # v6 supports the repository's existing golangci-lint v1.64.5.
+        # v7+ requires golangci-lint v2 and therefore a separate lint-policy migration.
         uses: golangci/golangci-lint-action@v6
         with:
           # Required: the version of golangci-lint is required and must be specified without patch version: we always use the latest patch version.
+          # Keep the last repository-approved v1 release.  It is compiled by
+          # goinstall with the setup-go 1.26.2 toolchain above.
           version: v1.64.5
+          # Compile with the configured Go 1.26.2 toolchain so the linter can
+          # analyze this module's Go 1.26 directive.
+          install-mode: goinstall
 
           # Optional: working directory, useful for monorepos
           # working-directory: somedir
