@@ -30,22 +30,26 @@ var _ = math.Inf
 const _ = proto.GoGoProtoPackageIsVersion3 // please upgrade the proto package
 
 type SmartContractResult struct {
-	Nonce               uint64                                                             `protobuf:"varint,1,opt,name=Nonce,proto3" json:"nonce"`
-	Value               *math_big.Int                                                      `protobuf:"bytes,2,opt,name=Value,proto3,casttypewith=math/big.Int;github.com/multiversx/mx-chain-core-go/data.BigIntCaster" json:"value"`
-	RcvAddr             []byte                                                             `protobuf:"bytes,3,opt,name=RcvAddr,proto3" json:"receiver"`
-	SndAddr             []byte                                                             `protobuf:"bytes,4,opt,name=SndAddr,proto3" json:"sender"`
-	RelayerAddr         []byte                                                             `protobuf:"bytes,5,opt,name=RelayerAddr,proto3" json:"relayer"`
-	RelayedValue        *math_big.Int                                                      `protobuf:"bytes,6,opt,name=RelayedValue,proto3,casttypewith=math/big.Int;github.com/multiversx/mx-chain-core-go/data.BigIntCaster" json:"relayedValue"`
-	Code                []byte                                                             `protobuf:"bytes,7,opt,name=Code,proto3" json:"code,omitempty"`
-	Data                []byte                                                             `protobuf:"bytes,8,opt,name=Data,proto3" json:"data,omitempty"`
-	PrevTxHash          []byte                                                             `protobuf:"bytes,9,opt,name=PrevTxHash,proto3" json:"prevTxHash"`
-	OriginalTxHash      []byte                                                             `protobuf:"bytes,10,opt,name=OriginalTxHash,proto3" json:"originalTxHash"`
-	GasLimit            uint64                                                             `protobuf:"varint,11,opt,name=GasLimit,proto3" json:"gasLimit"`
-	GasPrice            uint64                                                             `protobuf:"varint,12,opt,name=GasPrice,proto3" json:"gasPrice"`
-	CallType            github_com_multiversx_mx_chain_core_go_data_vm.CallType            `protobuf:"varint,13,opt,name=CallType,proto3,casttype=github.com/multiversx/mx-chain-core-go/data/vm.CallType" json:"callType"`
-	CodeMetadata        []byte                                                             `protobuf:"bytes,14,opt,name=CodeMetadata,proto3" json:"codeMetadata,omitempty"`
-	ReturnMessage       []byte                                                             `protobuf:"bytes,15,opt,name=ReturnMessage,proto3" json:"returnMessage,omitempty"`
-	OriginalSender      []byte                                                             `protobuf:"bytes,16,opt,name=OriginalSender,proto3" json:"originalSender,omitempty"`
+	Nonce          uint64                                                  `protobuf:"varint,1,opt,name=Nonce,proto3" json:"nonce"`
+	Value          *math_big.Int                                           `protobuf:"bytes,2,opt,name=Value,proto3,casttypewith=math/big.Int;github.com/multiversx/mx-chain-core-go/data.BigIntCaster" json:"value"`
+	RcvAddr        []byte                                                  `protobuf:"bytes,3,opt,name=RcvAddr,proto3" json:"receiver"`
+	SndAddr        []byte                                                  `protobuf:"bytes,4,opt,name=SndAddr,proto3" json:"sender"`
+	RelayerAddr    []byte                                                  `protobuf:"bytes,5,opt,name=RelayerAddr,proto3" json:"relayer"`
+	RelayedValue   *math_big.Int                                           `protobuf:"bytes,6,opt,name=RelayedValue,proto3,casttypewith=math/big.Int;github.com/multiversx/mx-chain-core-go/data.BigIntCaster" json:"relayedValue"`
+	Code           []byte                                                  `protobuf:"bytes,7,opt,name=Code,proto3" json:"code,omitempty"`
+	Data           []byte                                                  `protobuf:"bytes,8,opt,name=Data,proto3" json:"data,omitempty"`
+	PrevTxHash     []byte                                                  `protobuf:"bytes,9,opt,name=PrevTxHash,proto3" json:"prevTxHash"`
+	OriginalTxHash []byte                                                  `protobuf:"bytes,10,opt,name=OriginalTxHash,proto3" json:"originalTxHash"`
+	GasLimit       uint64                                                  `protobuf:"varint,11,opt,name=GasLimit,proto3" json:"gasLimit"`
+	GasPrice       uint64                                                  `protobuf:"varint,12,opt,name=GasPrice,proto3" json:"gasPrice"`
+	CallType       github_com_multiversx_mx_chain_core_go_data_vm.CallType `protobuf:"varint,13,opt,name=CallType,proto3,casttype=github.com/multiversx/mx-chain-core-go/data/vm.CallType" json:"callType"`
+	CodeMetadata   []byte                                                  `protobuf:"bytes,14,opt,name=CodeMetadata,proto3" json:"codeMetadata,omitempty"`
+	ReturnMessage  []byte                                                  `protobuf:"bytes,15,opt,name=ReturnMessage,proto3" json:"returnMessage,omitempty"`
+	OriginalSender []byte                                                  `protobuf:"bytes,16,opt,name=OriginalSender,proto3" json:"originalSender,omitempty"`
+	// NON_NORMATIVE_DRWA_PROTOTYPE
+	// DO_NOT_EXPOSE_AS_PUBLIC_WIRE_FORMAT
+	// REPLACED_BY_PART_B
+	// Field number 17 and its nonzero values are temporary S1 prototype assignments.
 	ProtocolMessageKind github_com_multiversx_mx_chain_core_go_data_vm.ProtocolMessageKind `protobuf:"varint,17,opt,name=ProtocolMessageKind,proto3,casttype=github.com/multiversx/mx-chain-core-go/data/vm.ProtocolMessageKind" json:"protocolMessageKind,omitempty"`
 }
 
@@ -1175,7 +1179,10 @@ func (m *SmartContractResult) Unmarshal(dAtA []byte) error {
 			if err != nil {
 				return err
 			}
-			if (skippy < 0) || (iNdEx+skippy) < 0 {
+			if skippy < 0 {
+				return ErrInvalidLengthSmartContractResult
+			}
+			if (iNdEx + skippy) < 0 {
 				return ErrInvalidLengthSmartContractResult
 			}
 			if (iNdEx + skippy) > l {
