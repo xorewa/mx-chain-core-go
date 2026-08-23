@@ -25,4 +25,5 @@ message SmartContractResult  {
 	bytes    CodeMetadata   = 14 [(gogoproto.jsontag) = "codeMetadata,omitempty"];
 	bytes    ReturnMessage  = 15 [(gogoproto.jsontag) = "returnMessage,omitempty"];
 	bytes    OriginalSender = 16 [(gogoproto.jsontag) = "originalSender,omitempty"];
+	int32    ProtocolMessageKind = 17 [(gogoproto.jsontag) = "protocolMessageKind,omitempty", (gogoproto.casttype) = "github.com/multiversx/mx-chain-core-go/data/vm.ProtocolMessageKind"];
 }
