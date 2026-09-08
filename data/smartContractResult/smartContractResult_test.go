@@ -1,11 +1,14 @@
 package smartContractResult_test
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"math/big"
 	"testing"
 
 	"github.com/multiversx/mx-chain-core-go/data"
 	"github.com/multiversx/mx-chain-core-go/data/smartContractResult"
+	"github.com/multiversx/mx-chain-core-go/data/vm"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -107,4 +110,56 @@ func TestSmartContractResult_CheckIntegrityShouldErr(t *testing.T) {
 
 	err = scr.CheckIntegrity()
 	assert.Equal(t, data.ErrNilTxHash, err)
+}
+
+func TestSmartContractResult_ProtocolMessageKindWireCompatibility(t *testing.T) {
+	t.Parallel()
+
+	const baselineHex = "0807120200131a087265636569766572220673656e64657232010042077061796c6f61644a0870726576696f757352086f726967696e616c587b6005"
+	const baselineSHA256 = "8ecae7234f4136faab384550b20fcc06e6d557515f9185d5dea106450cea0822"
+	scr := &smartContractResult.SmartContractResult{
+		Nonce:          7,
+		Value:          big.NewInt(19),
+		RcvAddr:        []byte("receiver"),
+		SndAddr:        []byte("sender"),
+		Data:           []byte("payload"),
+		PrevTxHash:     []byte("previous"),
+		OriginalTxHash: []byte("original"),
+		GasLimit:       123,
+		GasPrice:       5,
+	}
+
+	ordinaryBytes, err := scr.Marshal()
+	assert.NoError(t, err)
+	assert.Equal(t, baselineHex, hex.EncodeToString(ordinaryBytes))
+	ordinaryHash := sha256.Sum256(ordinaryBytes)
+	assert.Equal(t, baselineSHA256, hex.EncodeToString(ordinaryHash[:]))
+
+	scr.ProtocolMessageKind = vm.ProtocolMessageKindDRWA
+	protocolBytes, err := scr.Marshal()
+	assert.NoError(t, err)
+	assert.NotEqual(t, ordinaryBytes, protocolBytes)
+
+	roundTrip := &smartContractResult.SmartContractResult{}
+	err = roundTrip.Unmarshal(protocolBytes)
+	assert.NoError(t, err)
+	assert.Equal(t, vm.ProtocolMessageKindDRWA, roundTrip.GetProtocolMessageKind())
+}
+
+func TestSmartContractResult_UnknownProtocolMessageKindRoundTrips(t *testing.T) {
+	t.Parallel()
+
+	const unknownKind = vm.ProtocolMessageKind(2)
+	scr := &smartContractResult.SmartContractResult{
+		Value:               big.NewInt(0),
+		ProtocolMessageKind: unknownKind,
+	}
+
+	serialized, err := scr.Marshal()
+	assert.NoError(t, err)
+
+	roundTrip := &smartContractResult.SmartContractResult{}
+	err = roundTrip.Unmarshal(serialized)
+	assert.NoError(t, err)
+	assert.Equal(t, unknownKind, roundTrip.GetProtocolMessageKind())
 }
