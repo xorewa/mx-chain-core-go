@@ -25,4 +25,9 @@ message SmartContractResult  {
 	bytes    CodeMetadata   = 14 [(gogoproto.jsontag) = "codeMetadata,omitempty"];
 	bytes    ReturnMessage  = 15 [(gogoproto.jsontag) = "returnMessage,omitempty"];
 	bytes    OriginalSender = 16 [(gogoproto.jsontag) = "originalSender,omitempty"];
+	// NON_NORMATIVE_DRWA_PROTOTYPE
+	// DO_NOT_EXPOSE_AS_PUBLIC_WIRE_FORMAT
+	// REPLACED_BY_PART_B
+	// Field number 17 and its nonzero values are temporary S1 prototype assignments.
+	int32    ProtocolMessageKind = 17 [(gogoproto.jsontag) = "protocolMessageKind,omitempty", (gogoproto.casttype) = "github.com/multiversx/mx-chain-core-go/data/vm.ProtocolMessageKind"];
 }
